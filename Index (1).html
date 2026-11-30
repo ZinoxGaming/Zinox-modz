@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Download</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111827;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .box {
+      background: #1f2937;
+      padding: 24px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+    .yt { background: #dc2626; color: #fff; }
+    .tt { background: #2563eb; color: #fff; }
+    .dl { background: #16a34a; color: #fff; display: none; }
+    .status { font-size: 14px; color: #d1d5db; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Mod App Download</h2>
+    <p>Download button එක ගන්න tasks 2 complete කරන්න:</p>
+
+    <a id="ytBtn" href="https://www.youtube.com/@zinox.C.G" target="_blank" class="btn yt" onclick="doneYT()">
+      1. YouTube Subscribe
+    </a>
+
+    <a id="ttBtn" href="https://www.tiktok.com/@gaming.zinox" target="_blank" class="btn tt" onclick="doneTT()">
+  2. TikTok Follow
+</a>
+
+    </a>
+
+    <a id="dlBtn" href="https://www.mediafire.com/file/3cua47u3umsznli/CapCut_v12.7.0_%2528Pro%2529.apk/file" target="_blank" class="btn dl">
+      Download App
+    </a>
+
+    <div class="status" id="statusText">Tasks: 0 / 2 complete</div>
+  </div>
+
+  <script>
+    let ytDone = false;
+    let ttDone = false;
+    let ytStarted = false;
+    let ttStarted = false;
+
+    function checkUnlock() {
+      const count = (ytDone ? 1 : 0) + (ttDone ? 1 : 0);
+      document.getElementById("statusText").innerText = `Tasks: ${count} / 2 complete`;
+
+      if (ytDone && ttDone) {
+        document.getElementById("dlBtn").style.display = "block";
+      }
+    }
+
+    function doneYT() {
+      if (ytDone || ytStarted) return;
+      ytStarted = true;
+      let sec = 10; // තත්පර ගාණ (වෙනස් කරන්න ඕන නම් මෙතන ගාණ මාරු කරන්න)
+      const btn = document.getElementById("ytBtn");
+      btn.innerText = `Checking YouTube... (${sec}s)`;
+
+      const timer = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          btn.innerText = `Checking YouTube... (${sec}s)`;
+        } else {
+          clearInterval(timer);
+          ytDone = true;
+          btn.innerText = "1. YouTube Subscribe ✓";
+          checkUnlock();
+        }
+      }, 1000);
+    }
+
+    function doneTT() {
+      if (ttDone || ttStarted) return;
+      ttStarted = true;
+      let sec = 10; // තත්පර ගාණ (වෙනස් කරන්න ඕන නම් මෙතන ගාණ මාරු කරන්න)
+      const btn = document.getElementById("ttBtn");
+      btn.innerText = `Checking TikTok... (${sec}s)`;
+
+      const timer = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          btn.innerText = `Checking TikTok... (${sec}s)`;
+        } else {
+          clearInterval(timer);
+          ttDone = true;
+          btn.innerText = "2. TikTok Follow ✓";
+          checkUnlock();
+        }
+      }, 1000);
+    }
+  </script>
